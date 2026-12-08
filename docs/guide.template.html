@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Wave Outreach: Your Setup Guide | Megan C. Starkey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0; }
+  :root {
+    --red:#CA3645; --blue:#4A9AD4; --ink:#2C2C29; --graphite:#464643; --slate:#5E5E5A; --stone:#7D7D79;
+    --silver:#D0D0CD; --mist:#E8E8E6; --cloud:#F3F3F2; --white:#fff;
+    --metal: radial-gradient(120% 70% at 85% 0%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%),
+             radial-gradient(90% 60% at 0% 100%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 60%),
+             linear-gradient(135deg, #060607 0%, #1b1c1f 38%, #0b0b0d 62%, #232428 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Inter', -apple-system, system-ui, sans-serif; color: var(--ink); font-size: 11.5pt; line-height: 1.5; }
+  .mono { font-family: 'IBM Plex Mono', Menlo, monospace; }
+  .page { width: 8.5in; height: 11in; padding: 0.8in 0.9in 0.9in; position: relative; page-break-after: always; overflow: hidden; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2 { font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+  h2 { font-size: 27pt; margin-top: 6pt; }
+  .rule { width: 46pt; height: 3pt; background: var(--red); margin: 14pt 0 16pt; }
+  .label { font-family: 'IBM Plex Mono', Menlo, monospace; font-weight: 500; font-size: 9pt; color: var(--blue); }
+  .lede { font-size: 12.5pt; color: var(--graphite); max-width: 6.3in; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26pt; }
+  .head b { font-weight: 800; font-size: 10.5pt; }
+  .head span { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8.5pt; color: var(--stone); }
+  .foot { position: absolute; left: 0.9in; right: 0.9in; bottom: 0.48in; display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8pt; color: var(--stone); }
+  .foot img { height: 12pt; }
+
+  /* metallic black pages */
+  .metal { background: var(--metal); color: #fff; }
+  .metal .foot { color: #9a9a96; }
+  .metal .foot img { filter: brightness(0) invert(1); }
+  .cover { text-align: center; padding-top: 3.1in; }
+  .cover .by { font-weight: 800; font-size: 13pt; letter-spacing: 0.01em; }
+  .cover h1 { font-size: 72pt; margin-top: 1.5in; line-height: 0.98; }
+  .cover .sub { margin-top: 18pt; font-size: 12pt; color: var(--blue); }
+  .cover p { font-size: 13pt; color: #cfcfcb; margin: 20pt auto 0; max-width: 5.3in; }
+  .cover .foot { justify-content: center; gap: 14pt; }
+
+  /* cards: 2px gaps on mist, like the #BUILD grids */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--mist); border: 2px solid var(--mist); margin-top: 20pt; }
+  .card { background: #fff; padding: 16pt 18pt 18pt; }
+  .card h3 { font-size: 12.5pt; font-weight: 800; margin: 6pt 0 6pt; line-height: 1.2; }
+  .card p { font-size: 10.3pt; color: var(--slate); line-height: 1.45; }
+  .band { background: var(--metal); color: #fff; padding: 20pt 24pt; margin-top: 20pt; }
+  .band .label { color: #8fc3ea; }
+  .band h3 { font-size: 14pt; font-weight: 800; margin-top: 7pt; line-height: 1.3; }
+  .band p { font-size: 10.5pt; color: #cfcfcb; margin-top: 8pt; }
+  .band a { color: #fff; font-weight: 700; }
+
+  /* steps */
+  .step { display: flex; gap: 18pt; margin-top: 26pt; }
+  .num { flex: 0 0 34pt; height: 34pt; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 15pt; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 13pt; font-weight: 800; }
+  .step p { color: var(--graphite); margin-top: 4pt; }
+  .step a { color: var(--red); font-weight: 700; text-decoration: none; }
+  .repo { margin-top: 6pt; font-size: 10.5pt; color: var(--slate); }
+  .tip { margin-top: 8pt; font-size: 10.5pt; color: var(--slate); }
+  .tip b { background: var(--cloud); padding: 2pt 7pt; color: var(--ink); margin-right: 5pt; }
+  .next { margin-top: 34pt; font-family: 'IBM Plex Mono', Menlo, monospace; font-weight: 600; font-size: 9.5pt; color: var(--red); }
+
+  /* the box */
+  .box { margin-top: 12pt; border: 1pt solid var(--silver); }
+  .box .bar { background: var(--metal); color: #fff; display: flex; justify-content: space-between; padding: 8pt 14pt; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 8.5pt; font-weight: 600; }
+  .box .bar span:last-child { color: #8fc3ea; }
+  .box pre { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 7.7pt; line-height: 1.45; padding: 11pt 14pt; background: #fafbfc; white-space: pre-wrap; color: var(--ink); }
+  .tight { padding-top: 0.6in; }
+  .tight .head { margin-bottom: 16pt; }
+  .tight h2 { font-size: 24pt; }
+  .tight .rule { margin: 10pt 0 10pt; }
+  .tight .lede { font-size: 11pt; }
+
+  /* talk table */
+  table { width: 100%; border-collapse: collapse; margin-top: 18pt; }
+  td { padding: 10pt 0; border-bottom: 1pt solid var(--mist); vertical-align: top; font-size: 10.5pt; color: var(--graphite); }
+  td:first-child { width: 2.45in; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 9.5pt; font-weight: 600; color: var(--red); padding-right: 14pt; }
+
+  /* last page */
+  .last { text-align: center; padding-top: 3.4in; }
+  .last .label { color: #8fc3ea; }
+  .last h2 { font-size: 32pt; margin: 12pt auto 0; max-width: 6.2in; }
+  .last p { color: #cfcfcb; font-size: 12pt; margin: 20pt auto 0; max-width: 5.5in; }
+  .cta { display: inline-block; margin-top: 36pt; background: var(--red); color: #fff; font-family: 'IBM Plex Mono', Menlo, monospace; font-weight: 600; font-size: 10.5pt; padding: 14pt 30pt; text-decoration: none; }
+  .last .foot { justify-content: center; gap: 14pt; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page metal cover">
+  <div class="by">Megan C. Starkey</div>
+  <h1>Wave<br>Outreach</h1>
+  <div class="sub mono">Your setup guide</div>
+  <p>Write to the right 25 to 75 people, one at a time, from your own Gmail. Claude finds them, checks every address and writes each email. Set it up in about 30 minutes.</p>
+  <div class="foot"><img src="../brand/RBD-logo.png" alt="RBD."><span>rbdco.ai · Powered by Claude Code</span></div>
+</section>
+
+<!-- 2. What you're getting -->
+<section class="page">
+  <div class="head"><b>Megan C. Starkey</b><span>Wave Outreach · Setup guide</span></div>
+  <div class="label">What you're getting</div>
+  <h2>A researcher and a writer<br>for your outreach</h2>
+  <div class="rule"></div>
+  <p class="lede">You don't get what you don't ask for, and luck is made by small actions over time. This is the routine I use to write to people who have never heard of me. You talk to it in plain English through the Claude Code app.</p>
+  <div class="cards">
+    <div class="card"><div class="label">The list</div><h3>A group → named people</h3><p>It finds 25 to 75 real people who share one fact you can check, and it only keeps email addresses that are published on a page.</p></div>
+    <div class="card"><div class="label">The offer</div><h3>What they buy → what you offer</h3><p>It reads what those people publish and what they pay for, then shows you two or three offers to pick from.</p></div>
+    <div class="card"><div class="label">The emails</div><h3>One person → one email</h3><p>Every email opens with a paragraph about that person's own situation. It could not be sent to anyone else.</p></div>
+    <div class="card"><div class="label">Your rule</div><h3>You approve, or it runs</h3><p>Read every draft in Gmail and press send yourself, or let it send the wave in one run. You choose, and you can change your mind on the next wave.</p></div>
+  </div>
+  <div class="band">
+    <div class="label">Before you start, you need 3 things</div>
+    <h3>A Mac · The Claude Code app (paid Claude plan) · A Gmail account</h3>
+    <p>That's everything. Most of the 30 minutes is you answering questions about what you sell and who buys it.</p>
+  </div>
+  <div class="foot"><span>Megan C. Starkey</span><img src="../brand/RBD-logo.png" alt="RBD."></div>
+</section>
+
+<!-- 3. Three steps -->
+<section class="page">
+  <div class="head"><b>Megan C. Starkey</b><span>Wave Outreach · Setup guide</span></div>
+  <div class="label">How to set it up</div>
+  <h2>Three steps</h2>
+  <div class="rule"></div>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Get the Claude Code app</h3>
+    <p>Download it from <a href="https://claude.com/claude-code">claude.com/claude-code</a>, open it, and sign in. This one app does everything. (You need a paid Claude plan: Pro or Max.)</p>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Paste the setup box</h3>
+    <p>Start a new chat in Claude Code and paste the box on the next page. The GitHub link is already inside it. Claude downloads everything and sets it up for you.</p>
+    <p class="repo">Repo: <a href="{{REPO_URL}}">{{REPO_SHORT}}</a></p>
+  </div></div>
+  <div class="step"><div class="num">3</div><div>
+    <h3>Answer its questions</h3>
+    <p>Claude asks what you want outreach to produce, what you deliver and who has said yes to you before. Answer in plain English. Then it finds your first wave of people and writes the emails.</p>
+    <p class="tip"><b>Tip</b>If it asks permission to do something, read what it says and click Allow. It keeps a checklist at the top so you can watch it work.</p>
+  </div></div>
+  <div class="next">→ The box to paste is on the next page</div>
+  <div class="foot"><span>Megan C. Starkey</span><img src="../brand/RBD-logo.png" alt="RBD."></div>
+</section>
+
+<!-- 4. The setup box -->
+<section class="page tight">
+  <div class="head"><b>Megan C. Starkey</b><span>Wave Outreach · Setup guide</span></div>
+  <div class="label">Step 2 · The setup box</div>
+  <h2>Paste this into Claude Code</h2>
+  <div class="rule"></div>
+  <p class="lede">Copy the entire box below and paste it into a new Claude Code chat. The GitHub link is already inside it. You don't need to type anything else.</p>
+  <div class="box">
+    <div class="bar"><span>✂ Copy this whole box into Claude Code</span><span>Paste &amp; go</span></div>
+    <pre>{{SETUP_BOX}}</pre>
+  </div>
+  <div class="foot"><span>Megan C. Starkey</span><img src="../brand/RBD-logo.png" alt="RBD."></div>
+</section>
+
+<!-- 5. Just talk to it -->
+<section class="page">
+  <div class="head"><b>Megan C. Starkey</b><span>Wave Outreach · Setup guide</span></div>
+  <div class="label">Once it's running</div>
+  <h2>Just talk to it</h2>
+  <div class="rule"></div>
+  <p class="lede">Open Claude Code in your <b>wave-outreach</b> folder and say what you want in plain English. No commands to memorize.</p>
+  <table>
+    <tr><td>"start my next wave"</td><td>Picks up the next group on your list and finds the people.</td></tr>
+    <tr><td>"show me the drafts for wave 2"</td><td>Shows you each email before it goes to Gmail.</td></tr>
+    <tr><td>"who has replied?"</td><td>Checks your inbox and lists the replies.</td></tr>
+    <tr><td>"set up my replies"</td><td>Sorts replies into Gmail labels, and can draft answers for you.</td></tr>
+    <tr><td>"never contact Acme again"</td><td>Adds them to your do-not-contact list right away.</td></tr>
+  </table>
+  <div class="band">
+    <div class="label">You're set</div>
+    <h3>Every list, offer and email it writes is yours to keep.</h3>
+    <p>The full walkthrough lives in <b>ONBOARDING.md</b> inside the repo, and you can always ask Claude "how do I…" right in the chat.</p>
+    <p>Repo → <a href="{{REPO_URL}}">{{REPO_SHORT}}</a></p>
+  </div>
+  <div class="foot"><span>Megan C. Starkey</span><img src="../brand/RBD-logo.png" alt="RBD."></div>
+</section>
+
+<!-- 6. Like this kit? -->
+<section class="page metal last">
+  <div class="label">Like this kit?</div>
+  <h2>Build the rest of your system with the person who built it</h2>
+  <p>Wave Outreach is one piece of how I run my firm. #BUILD Mentorship is where I build the rest with you. It is one to one and hands on. We build real systems for your role, and you leave with working tools you run yourself.</p>
+  <a class="cta" href="https://rbdco.ai/build-coaching.html">See #BUILD Mentorship</a>
+  <p style="margin-top:22pt;font-size:10pt;">Would rather install my whole setup yourself? <a href="https://rbdco.ai/firm-os.html" style="color:#fff;">See Firm OS</a></p>
+  <div class="foot"><img src="../brand/RBD-logo.png" alt="RBD."><span>rbdco.ai · Powered by Claude Code</span></div>
+</section>
+
+</body>
+</html>
